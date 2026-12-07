@@ -1,8 +1,8 @@
 ---
 layout: post
 title: "劳德巴赫 TRACE32 入门：从第一个断点到 Trace"
-date: 2026-12-07 03:00:00 +0000
-permalink: /2026/12/07/trace32-getting-started/
+date: 2018-11-26 12:00:00 +0000
+permalink: /2018/11/26/trace32-getting-started/
 categories: "嵌入式与汽车"
 tags:
   - "Lauterbach"

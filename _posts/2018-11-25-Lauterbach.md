@@ -13,6 +13,9 @@ keywords: "Lauterbach Trace32, 嵌入式调试工具, 汽车电子调试, 仿真
 excerpt: "介绍 Lauterbach Trace32 调试工具的基本功能与常见使用场景。"
 mathjax: true
 ---
+
+> **新版入门教程：**[劳德巴赫 TRACE32 入门：从第一个断点到 Trace](/2026/12/07/trace32-getting-started/)。新版从免硬件的模拟器练习开始；下面保留原文。
+
 * TOC
 {:toc}
 

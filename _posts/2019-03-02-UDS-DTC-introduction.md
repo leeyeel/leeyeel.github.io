@@ -16,6 +16,14 @@ mathjax: false
 * TOC
 {:toc}
 
+> 原文保留。续篇按原系列归档到 2019 年，覆盖原目录未展开的子功能。旧文 `0x07` 示例中的可用掩码若还需包含 confirmedDTC（bit 3），应为 `0x0F`，见 Part II。
+
+- **Part I：读 DTC 数量、列表与快照（0x00–0x07）（本文）**
+- [Part II：严重程度、支持清单与故障顺序（0x08–0x0E）](/2019/03/03/UDS-DTC-severity-and-history/)
+- [Part III：镜像、排放、永久状态和 FDC（0x0F–0x15）](/2019/03/04/UDS-DTC-memory-and-counters/)
+- [Part IV：扩展记录、用户存储和 WWH-OBD（0x16–0x19、0x42、0x55）](/2019/03/05/UDS-DTC-records-and-wwh-obd/)
+- [Part V：从 ISO-TP 抓包到离线 DTC 解码](/2019/03/06/UDS-DTC-trace-and-checklist/)
+
 ## 目录
 - [读DTC信息(0x19)服务功能介绍](#1)
 - [读DTC信息服务的sub-function介绍](#2)
@@ -27,29 +35,29 @@ mathjax: false
     - [0x05-reportDTCStoredDataByRecordNumber](#2.5)
     - [0x06-reportDTCExtDataRecordByDTCNumber](#2.6)
     - [0x07-reportNumberOfDTCByServerityMaskRecord](#2.7)
-    - [0x08-reportDTCBySeverityMaskRecord](#2.8)
-    - [0x09-reportSeverityInformationOfDTC](#2.9)
-    - [0x0A-reportSupportedDTC](#2.10)
-    - [0x0B-reportFirstTestFailedDTC](#2.11)
-    - [0x0C-reportFirstConfirmedDTC](#2.12)
-    - [0x0D-reportMostRecentTestFailedDTC](#2.13)
-    - [0x0E-reportMostRecentConfirmedDTC](#2.14)
-    - [0x0F-reportMirrorMemoryDTCByStatusMask](#2.15)
-    - [0x10-reportMirrorMemoryDTCExtendedDataRecordByDTCNumber](#2.16)
-    - [0x11-reportNumberOfMirrorMemoryDTCByStatusMask](#2.17)
-    - [0x12-reportNumberOfEmissionsRelatedOBDDTCByStatusMask](#2.18)
-    - [0x13-reportEmissionsRelatedOBDDTCByStatusMask](#2.19)
-    - [0x14-reportDTCFaultDetectionCounter](#2.20)
-    - [0x15-reportDTCWithPermanentStatus](#2.21)
-    - [0x16-reportDTCExtDataRecordByRecordNumber](#2.22)
-    - [0x17-reportUserDefMemoryDTCByStatusMask](#2.23)
-    - [0x18-reportUserDefMemoryDTCSnapshotRecordByDTCNumber](#2.24)
-    - [0x19-reportUserDefMemoryDTCExtDataRecordByDTCNumber](#2.25)
-    - [0x1A-0x41-ISOSAEReserved](#2.26)
-    - [0x42-reportWWHOBDDTCByMaskRecord](#2.27)
-    - [0x43-0x54-ISOSAEReserved](#2.28)
-    - [0x55-reportWWHOBDDTCWithPermanentStatus](#2.29)
-    - [0x56-0x7F-ISOSAEReserved](#2.30)
+    - [0x08-reportDTCBySeverityMaskRecord](/2019/03/03/UDS-DTC-severity-and-history/)
+    - [0x09-reportSeverityInformationOfDTC](/2019/03/03/UDS-DTC-severity-and-history/)
+    - [0x0A-reportSupportedDTC](/2019/03/03/UDS-DTC-severity-and-history/)
+    - [0x0B-reportFirstTestFailedDTC](/2019/03/03/UDS-DTC-severity-and-history/)
+    - [0x0C-reportFirstConfirmedDTC](/2019/03/03/UDS-DTC-severity-and-history/)
+    - [0x0D-reportMostRecentTestFailedDTC](/2019/03/03/UDS-DTC-severity-and-history/)
+    - [0x0E-reportMostRecentConfirmedDTC](/2019/03/03/UDS-DTC-severity-and-history/)
+    - [0x0F-reportMirrorMemoryDTCByStatusMask](/2019/03/04/UDS-DTC-memory-and-counters/)
+    - [0x10-reportMirrorMemoryDTCExtendedDataRecordByDTCNumber](/2019/03/04/UDS-DTC-memory-and-counters/)
+    - [0x11-reportNumberOfMirrorMemoryDTCByStatusMask](/2019/03/04/UDS-DTC-memory-and-counters/)
+    - [0x12-reportNumberOfEmissionsRelatedOBDDTCByStatusMask](/2019/03/04/UDS-DTC-memory-and-counters/)
+    - [0x13-reportEmissionsRelatedOBDDTCByStatusMask](/2019/03/04/UDS-DTC-memory-and-counters/)
+    - [0x14-reportDTCFaultDetectionCounter](/2019/03/04/UDS-DTC-memory-and-counters/)
+    - [0x15-reportDTCWithPermanentStatus](/2019/03/04/UDS-DTC-memory-and-counters/)
+    - [0x16-reportDTCExtDataRecordByRecordNumber](/2019/03/05/UDS-DTC-records-and-wwh-obd/)
+    - [0x17-reportUserDefMemoryDTCByStatusMask](/2019/03/05/UDS-DTC-records-and-wwh-obd/)
+    - [0x18-reportUserDefMemoryDTCSnapshotRecordByDTCNumber](/2019/03/05/UDS-DTC-records-and-wwh-obd/)
+    - [0x19-reportUserDefMemoryDTCExtDataRecordByDTCNumber](/2019/03/05/UDS-DTC-records-and-wwh-obd/)
+    - [0x1A-0x41-ISOSAEReserved](/2019/03/05/UDS-DTC-records-and-wwh-obd/)
+    - [0x42-reportWWHOBDDTCByMaskRecord](/2019/03/05/UDS-DTC-records-and-wwh-obd/)
+    - [0x43-0x54-ISOSAEReserved](/2019/03/05/UDS-DTC-records-and-wwh-obd/)
+    - [0x55-reportWWHOBDDTCWithPermanentStatus](/2019/03/05/UDS-DTC-records-and-wwh-obd/)
+    - [0x56-0x7F-ISOSAEReserved](/2019/03/05/UDS-DTC-records-and-wwh-obd/)
 
 <h2 id="1">1. 读DTC信息(0x19)服务功能简介</h2>
 
